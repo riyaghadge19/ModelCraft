@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+pydantic-settings
+python-multipart
+python-dotenv
+groq
+tiktoken
+Pillow
+pypdf
+imageio-ffmpeg
+python-docx

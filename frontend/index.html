@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModelCraft — AI Workspace</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">M</div>
+                <div class="brand-name">Model<span>Craft</span></div>
+            </div>
+
+            <div class="sidebar-content">
+
+                <button class="new-chat" id="newChatBtn">+ New conversation</button>
+
+                <div class="sidebar-section">
+                    <div class="section-heading">Pinned</div>
+                    <div class="history-list" id="pinnedHistory"></div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="section-heading">Recent conversations</div>
+                    <div class="history-list" id="recentHistory"></div>
+                </div>
+
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="profile-avatar">U</div>
+                    <div>
+                        <div class="profile-name">My Workspace</div>
+                        <div class="profile-label">Personal AI workspace</div>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+
+                <div class="top-left">
+                    <button class="top-button" id="sidebarToggle">Menu</button>
+                    <div>
+                        <div class="top-title">AI Workspace</div>
+                        <div class="top-subtitle">Your intelligent conversation space</div>
+                    </div>
+                </div>
+
+                <div class="top-right">
+
+                    <div class="model-select">
+                        <button class="top-button model-trigger" id="modelTrigger">
+                            <span id="selectedModel">Auto Model</span>
+                            <span>▼</span>
+                        </button>
+
+                        <div class="model-dropdown" id="modelDropdown">
+                            <button class="model-option" data-model="Auto Model">Auto Model</button>
+                            <button class="model-option" data-model="ChatGPT">ChatGPT</button>
+                            <button class="model-option" data-model="Claude">Claude</button>
+                            <button class="model-option" data-model="Gemini">Gemini</button>
+                            <div class="model-note">Model selection is a prototype interface. No model API is connected.
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="top-button" id="fullscreenBtn">Full screen</button>
+
+                </div>
+
+            </header>
+
+            <section class="chat-area" id="chatArea">
+                <div class="chat-inner" id="chatMessages"></div>
+            </section>
+
+            <footer class="composer-area">
+
+                <div class="composer-wrap">
+
+                    <div class="composer">
+
+                        <div class="composer-files" id="composerFiles"></div>
+
+                        <textarea id="messageInput"
+                            placeholder="Ask anything, explore an idea, or work through a problem..."
+                            rows="1"></textarea>
+
+                        <div class="composer-bottom">
+
+                            <div class="composer-tools">
+                                <button class="tool-button" id="openMediaBtn">Media / File</button>
+                                <button class="tool-button" id="clearFilesBtn">Clear files</button>
+                            </div>
+
+                            <div class="composer-send-group">
+                                <button class="send-button" id="sendBtn">Send</button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="disclaimer">
+                        ModelCraft prototype. AI responses require a connected model API.
+                    </div>
+
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MEDIA / FILE WORKSPACE -->
+
+    <section class="media-overlay" id="mediaOverlay">
+
+        <header class="media-header">
+
+            <div class="media-header-left">
+                <div>
+                    <h2>Media / File</h2>
+                    <p>Manage images, videos, documents and other files in one place.</p>
+                </div>
+            </div>
+
+            <button class="media-close" id="closeMediaBtn">Close workspace</button>
+
+        </header>
+
+        <div class="media-main">
+
+            <div class="media-toolbar">
+
+                <div class="media-tabs">
+                    <button class="media-tab active" data-filter="all">All files</button>
+                    <button class="media-tab" data-filter="image">Images</button>
+                    <button class="media-tab" data-filter="video">Videos</button>
+                    <button class="media-tab" data-filter="document">Documents</button>
+                    <button class="media-tab" data-filter="other">Other files</button>
+                </div>
+
+                <div class="media-count" id="mediaCount">0 files</div>
+
+            </div>
+
+            <div class="media-scroll" id="mediaDropZone">
+
+                <div class="media-empty" id="mediaEmpty">
+
+                    <h3>Upload your files</h3>
+
+                    <p>
+                        Add images, videos, PDFs, spreadsheets, datasets, text files,
+                        ZIP archives and other file formats.
+                    </p>
+
+                    <button id="chooseFilesBtn">Choose files</button>
+
+                </div>
+
+                <div class="media-grid" id="mediaGrid"></div>
+
+            </div>
+
+        </div>
+
+        <footer class="media-footer">
+
+            <div class="media-footer-inner">
+
+                <div class="media-question">
+                    <input type="text" id="mediaQuestion" placeholder="Ask something about your selected files...">
+                    <button id="sendMediaQuestion">Send to chat</button>
+                </div>
+
+                <div class="media-footer-note">
+                    Files are attached to your conversation. Actual document analysis requires a connected backend.
+                </div>
+
+            </div>
+
+        </footer>
+
+    </section>
+
+    <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.docx,.pdf,image/jpeg,image/png,image/webp,video/mp4,video/quicktime,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
+
+    <div class="context-menu" id="historyContextMenu">
+        <button data-action="pin">Pin / Unpin</button>
+        <button data-action="rename">Rename</button>
+        <button data-action="delete">Delete</button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,48 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+tmp/
+
+# Node dependencies
+node_modules/
+
+# Local databases and uploaded files
+*.db
+*.sqlite3
+uploads/
+
+# Local backups
+*.backup_*
+*.backup.*
+*.bak
+backup/
+backups/
+
+# Local environment files
+.env
+.env.*
+
+# Archived project backups
+_backup_summary_*/
+**/_backup_summary_*/
