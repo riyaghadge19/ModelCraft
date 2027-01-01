@@ -1,330 +1,172 @@
-\# ModelCraft
+# ModelCraft
 
+### AI-Powered Intelligent Chatbot and Multimodal Workspace
 
+ModelCraft is an AI-powered conversational application that enables users to interact with an intelligent chatbot through text and multiple file formats. It combines conversational AI, multimodal content understanding, document extraction and persistent conversation management in one workspace.
 
-\### AI-Powered Intelligent Chatbot and Multimodal Workspace
+## Features
 
+- AI-powered conversational interface
+- Context-aware conversations
+- Image understanding
+- Video understanding using extracted video frames
+- DOCX document content extraction
+- Text-based PDF extraction and analysis
+- Persistent conversation management
+- Token-aware context management
+- PostgreSQL database integration
 
+## Technology Stack
 
-ModelCraft is an AI-powered chatbot application designed to interact with users through text and uploaded files, combining conversational AI with multimodal content understanding.
-
-
-
-\## Features
-
-
-
-\- AI-powered conversational interface
-
-\- Context-aware conversations
-
-\- Image understanding
-
-\- Video understanding through extracted video frames
-
-\- Word document content extraction
-
-\- Text-based PDF extraction and analysis
-
-\- Conversation management
-
-\- Token-aware conversation context
-
-\- Persistent conversation data using PostgreSQL
-
-
-
-\## Technology Stack
-
-
-
-| Component | Technology |
-
+| Layer | Technologies |
 |---|---|
-
 | Frontend | HTML, CSS, JavaScript |
-
 | Backend | Python, FastAPI |
-
 | Database | PostgreSQL |
-
 | ORM | SQLAlchemy |
-
 | AI Integration | Groq API |
-
 | Language Model | GPT-OSS-20B |
-
 | Vision Model | Qwen |
-
 | Image Processing | Pillow |
-
 | Video Processing | FFmpeg |
-
 | PDF Processing | PyPDF |
+| Document Processing | python-docx |
 
-| DOCX Processing | python-docx |
+## Multimodal File Support
 
+| File Type | Supported Formats | Processing |
+|---|---|---|
+| Images | JPG, JPEG, PNG, WEBP | Visual understanding |
+| Videos | MP4, MOV | Frame extraction and visual analysis |
+| Documents | DOCX | Text extraction |
+| Documents | Text-based PDF | Text extraction and analysis |
 
+**Current limitations:** Scanned image-only PDFs and video audio transcription are not supported.
 
-\## Supported File Formats
-
-
-
-\*\*Images\*\*
-
-\- JPG
-
-\- JPEG
-
-\- PNG
-
-\- WEBP
-
-
-
-\*\*Videos\*\*
-
-\- MP4
-
-\- MOV
-
-
-
-\*\*Documents\*\*
-
-\- DOCX
-
-\- Text-based PDF
-
-
-
-Video understanding uses extracted video frames. Audio transcription and scanned image-only PDF processing are not currently supported.
-
-
-
-\## How ModelCraft Works
-
-
-
-1\. Users interact with the chatbot through the web interface.
-
-2\. The FastAPI backend processes incoming messages and uploaded files.
-
-3\. The application identifies the content type and extracts relevant information.
-
-4\. Appropriate AI models process the input.
-
-5\. The generated response is returned to the frontend.
-
-6\. PostgreSQL stores persistent application data.
-
-
-
-\## Project Structure
-
-
+## System Architecture
 
 ```text
+                 USER
+                   |
+                   v
+           FRONTEND INTERFACE
+             HTML / CSS / JS
+                   |
+                   v
+             FASTAPI BACKEND
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+       CHAT     UPLOAD   CONVERSATION
+      ROUTER    ROUTER     ROUTER
+          |        |
+          v        v
+       AI SERVICES
+          |
+     +----+------+
+     |           |
+     v           v
+  GROQ LLM    VISION MODEL
+     |           |
+     +-----+-----+
+           |
+           v
+       RESPONSE
+           |
+           v
+        FRONTEND
 
+    POSTGRESQL DATABASE
+    Persistent Application Data
+```
+
+## Project Structure
+
+```text
 ModelCraft/
-
-│
-
-├── backend/
-
-│   ├── app/
-
-│   │   ├── routers/
-
-│   │   ├── services/
-
-│   │   ├── config.py
-
-│   │   ├── database.py
-
-│   │   ├── models.py
-
-│   │   └── schemas.py
-
-│   │
-
-│   ├── database/
-
-│   ├── main.py
-
-│   └── requirements.txt
-
-│
-
-├── frontend/
-
-│   ├── index.html
-
-│   ├── script.js
-
-│   └── style.css
-
-│
-
-├── .gitignore
-
-└── README.md
-
+|
+|-- backend/
+|   |-- app/
+|   |   |-- routers/
+|   |   |-- services/
+|   |   |-- config.py
+|   |   |-- database.py
+|   |   |-- models.py
+|   |   |-- schemas.py
+|   |
+|   |-- database/
+|   |-- main.py
+|   |-- requirements.txt
+|
+|-- frontend/
+|   |-- index.html
+|   |-- script.js
+|   |-- style.css
+|
+|-- .gitignore
+|-- README.md
 ```
 
+## Local Installation
 
-
-\## Local Setup
-
-
-
-\### 1. Clone the Repository
-
-
+### 1. Clone the repository
 
 ```bash
-
 git clone https://github.com/riyaghadge19/ModelCraft.git
-
 cd ModelCraft
-
 ```
 
+### 2. Create a virtual environment
 
-
-\### 2. Create a Virtual Environment
-
-
-
-```bash
-
+```powershell
 python -m venv .venv
-
+.venv\Scripts\Activate.ps1
 ```
 
-
-
-\### 3. Activate the Environment
-
-
-
-Windows PowerShell:
-
-
+### 3. Install dependencies
 
 ```powershell
-
-.venv\\Scripts\\Activate.ps1
-
-```
-
-
-
-\### 4. Install Dependencies
-
-
-
-```powershell
-
 pip install -r backend/requirements.txt
-
 ```
 
-
-
-\### 5. Configure Environment Variables
-
-
+### 4. Configure environment variables
 
 Create `backend/.env` and configure:
 
-
-
 ```env
-
-DATABASE\_URL=your\_postgresql\_connection\_string
-
-GROQ\_API\_KEY=your\_groq\_api\_key
-
+DATABASE_URL=your_postgresql_connection_string
+GROQ_API_KEY=your_groq_api_key
 ```
 
+Never publish actual credentials or API keys.
 
-
-Never publish actual API keys or database credentials.
-
-
-
-\### 6. Start the Backend
-
-
+### 5. Start the backend
 
 ```powershell
-
 cd backend
-
 uvicorn main:app --reload --port 8001
-
 ```
 
-
-
-\### 7. Start the Frontend
-
-
+### 6. Start the frontend
 
 Open another terminal:
 
-
-
 ```powershell
-
 cd frontend
-
 py -m http.server 5500
-
 ```
 
+Open the application at:
 
+`http://127.0.0.1:5500`
 
-Open the application:
+## Project Status
 
+Active Development
 
+## Author
 
-```text
-
-http://127.0.0.1:5500
-
-```
-
-
-
-\## Security
-
-
-
-\- API keys and database credentials must remain private.
-
-\- Environment files are excluded from version control.
-
-\- Local virtual environments and backup files are excluded from the repository.
-
-
-
-\## Project Status
-
-
-
-Active Development.
-
-
-
-\## Author
-
-
-
-\*\*Riya Ghadge\*\*
-
-
+**Riya Ghadge**
 
 B.Tech Artificial Intelligence and Data Science
-
